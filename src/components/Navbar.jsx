@@ -21,14 +21,9 @@ export function Navbar() {
       icon: <IconBriefcase className="h-4 w-4 text-white" />,
     },
     {
-      name: "Security",
-      link: "/security",
-      icon: <IconShield className="h-4 w-4 text-white" />,
-    },
-    {
-      name: "Support",
-      link: "/support",
-      icon: <IconPhone className="h-4 w-4 text-white" />,
+      name: "Contact",
+      link: "/contact",
+      icon: <IconMail className="h-4 w-4 text-white" />,
     },
   ];
   

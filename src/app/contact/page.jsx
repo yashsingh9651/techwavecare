@@ -11,10 +11,8 @@ const ContactPage = () => {
     urgency: "",
     message: ""
   });
-
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
-
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({
@@ -26,7 +24,6 @@ const ContactPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
     // Simulate form submission
     setTimeout(() => {
       setIsSubmitting(false);
@@ -43,16 +40,15 @@ const ContactPage = () => {
   };
 
   const services = [
-    "Wi-Fi Connectivity Issues",
-    "Printer Problems", 
-    "Smart TV Setup",
-    "Computer Performance",
-    "Mobile Phone Setup",
-    "Password Recovery",
-    "Smart Home Devices",
-    "Video Call Issues",
-    "Email Sync Problems",
-    "Other IT Issues"
+    "Printer Repair & Maintenance",
+    "Computer Hardware Repair", 
+    "Network Equipment Service",
+    "TV & Display Installation",
+    "Office Equipment Maintenance",
+    "Smart Device Installation",
+    "Security System Installation",
+    "Data Recovery Service",
+    "Other Equipment Repair"
   ];
 
   const contactMethods = [
@@ -62,8 +58,8 @@ const ContactPage = () => {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
         </svg>
       ),
-      title: "Phone Support",
-      description: "Speak directly with our tech experts",
+      title: "Talk to Expert – Start Chat",
+      description: "Speak directly with our repair technicians",
       contact: "(647) 123-4567",
       hours: "Mon-Fri: 8AM-8PM, Sat-Sun: 10AM-6PM",
       action: "Call Now"
@@ -74,8 +70,8 @@ const ContactPage = () => {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
         </svg>
       ),
-      title: "Email Support",
-      description: "Get detailed help via email",
+      title: "Email Service Request",
+      description: "Send detailed repair request via email",
       contact: "info@techwavecare.com",
       hours: "Response within 4 hours",
       action: "Send Email"
@@ -86,10 +82,10 @@ const ContactPage = () => {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
         </svg>
       ),
-      title: "Live Chat",
-      description: "Instant help through live chat",
+      title: "Talk to Expert – Start Chat",
+      description: "Instant chat with repair experts",
       contact: "Available on website",
-      hours: "24/7 Chat Support",
+      hours: "24/7 Chat Available",
       action: "Start Chat"
     },
     {
@@ -99,11 +95,11 @@ const ContactPage = () => {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
       ),
-      title: "On-Site Service",
-      description: "We come to your location",
+      title: "On-Site Repair Service",
+      description: "We come to your location for repairs",
       contact: "Toronto & GTA",
       hours: "Same-day service available",
-      action: "Book Visit"
+      action: "Book Service"
     }
   ];
 
@@ -118,27 +114,17 @@ const ContactPage = () => {
       {/* Hero Section */}
       <section className="py-16 md:py-20">
         <div className="container mx-auto px-4 md:px-6 lg:px-10">
-          <div className="text-center mb-16">
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-4xl md:text-6xl font-bold text-white mb-6"
-            >
-              Get <span className="text-blue-500">Expert Help</span> Today
-            </motion.h1>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed"
-            >
-              Whether you need immediate tech support or want to schedule a consultation, 
-              our certified technicians are ready to help solve your IT challenges.
-            </motion.p>
+          <div className="text-center animate-fade-up">
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
+              Get Professional <span className="text-blue-400">Repair Service Today</span>
+            </h1>
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+              Local IT equipment repair and maintenance in Toronto & GTA. Professional installation, 
+              repair, and maintenance services for your business and home equipment.
+            </p>
           </div>
 
-          {/* Emergency Banner */}
+          {/* Emergency Banner - Updated */}
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -149,9 +135,9 @@ const ContactPage = () => {
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.232 15.5c-.77.833.192 2.5 1.732 2.5z" />
               </svg>
-              <h3 className="text-lg font-bold">Critical IT Emergency?</h3>
+              <h3 className="text-lg font-bold">Critical Equipment Emergency?</h3>
             </div>
-            <p className="text-sm mb-3">System down? Security breach? Can't access important files?</p>
+            <p className="text-sm mb-3">System failure? Equipment breakdown? Need immediate repair service?</p>
             <a 
               href="tel:+16471234567" 
               className="inline-flex items-center bg-white text-red-600 px-6 py-2 rounded-full font-bold hover:bg-gray-100 transition-colors"
@@ -159,7 +145,7 @@ const ContactPage = () => {
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>
-              Call Emergency Line: (647) 123-4567
+              Call Emergency Repair: (647) 123-4567
             </a>
           </motion.div>
         </div>
@@ -170,10 +156,10 @@ const ContactPage = () => {
         <div className="container mx-auto px-4 md:px-6 lg:px-10">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              Multiple Ways to Reach Us
+              Multiple Ways to Reach Our Experts
             </h2>
             <p className="text-blue-100 text-lg max-w-2xl mx-auto">
-              Choose the contact method that works best for you. We're here to help 24/7.
+              Choose the contact method that works best for you. We're here to repair your equipment 24/7.
             </p>
           </div>
 
@@ -214,12 +200,12 @@ const ContactPage = () => {
               transition={{ duration: 0.6 }}
               className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8"
             >
-              <h2 className="text-2xl font-bold text-white mb-6">Send Us a Message</h2>
+              <h2 className="text-2xl font-bold text-white mb-6">Book a Service</h2>
               
               {submitStatus === "success" && (
                 <div className="bg-green-600/20 border border-green-500 text-green-400 p-4 rounded-lg mb-6">
-                  <p className="font-semibold">Message sent successfully!</p>
-                  <p className="text-sm">We'll get back to you within 4 hours.</p>
+                  <p className="font-semibold">Service request sent successfully!</p>
+                  <p className="text-sm">We'll contact you within 4 hours to schedule your repair.</p>
                 </div>
               )}
 
@@ -297,7 +283,7 @@ const ContactPage = () => {
                 </div>
 
                 <div>
-                  <label className="block text-white text-sm font-semibold mb-2">Describe Your Issue *</label>
+                  <label className="block text-white text-sm font-semibold mb-2">Describe Your Equipment Issue *</label>
                   <textarea
                     name="message"
                     value={formData.message}
@@ -305,7 +291,7 @@ const ContactPage = () => {
                     required
                     rows={4}
                     className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
-                    placeholder="Please describe your technical issue in detail. Include any error messages, when the problem started, and what you were doing when it occurred."
+                    placeholder="Please describe your equipment issue in detail. Include the device model, what's not working, and when the problem started."
                   />
                 </div>
 
@@ -320,10 +306,10 @@ const ContactPage = () => {
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                       </svg>
-                      Sending Message...
+                      Booking Service...
                     </>
                   ) : (
-                    "Send Message"
+                    "Book Service"
                   )}
                 </button>
               </form>
@@ -399,6 +385,45 @@ const ContactPage = () => {
                   </div>
                 </div>
               </div>
+
+              {/* Business Address */}
+              <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8">
+                <h2 className="text-2xl font-bold text-white mb-6">Our Location</h2>
+                <div className="space-y-4">
+                  <div className="flex items-start space-x-4">
+                    <div className="w-6 h-6 text-blue-400 mt-1">
+                      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 className="text-white font-semibold">Business Address</h3>
+                      <p className="text-gray-300">
+                        123 Tech Service Drive<br />
+                        Toronto, ON M5V 3A8<br />
+                        Canada
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-4">
+                    <div className="w-6 h-6 text-blue-400 mt-1">
+                      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 className="text-white font-semibold">Local Phone Number</h3>
+                      <p className="text-gray-300">
+                        <a href="tel:+14165551234" className="hover:text-blue-400 transition-colors">
+                          (416) 555-1234
+                        </a>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>
@@ -412,27 +437,27 @@ const ContactPage = () => {
               Frequently Asked Questions
             </h2>
             <p className="text-blue-100 text-lg max-w-2xl mx-auto">
-              Quick answers to common questions about our IT support services.
+              Quick answers to common questions about our equipment repair services.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {[
               {
-                question: "Do you provide remote support?",
-                answer: "Yes! Many issues can be resolved remotely, which is often faster and more cost-effective. We use secure remote access tools with your permission."
+                question: "Do you provide on-site repair services?",
+                answer: "Yes! We provide on-site repair services throughout Toronto & GTA. We bring our tools and expertise directly to your location for convenient equipment repair."
               },
               {
-                question: "What are your service rates?",
-                answer: "Our rates vary by service type. Basic support starts at $89, with emergency rates for urgent issues. Contact us for a detailed quote."
+                question: "What are your repair service rates?",
+                answer: "Our rates vary by service type. Basic equipment repair starts at $89, with emergency rates for urgent issues. Contact us for a detailed repair quote."
               },
               {
-                question: "Do you work with both Mac and PC?",
-                answer: "Absolutely! Our technicians are certified in Windows, macOS, Linux, and various mobile platforms. We support all major operating systems."
+                question: "Do you repair both business and home equipment?",
+                answer: "Absolutely! Our technicians repair equipment for both residential and commercial clients. We service all major brands and equipment types."
               },
               {
-                question: "How quickly can you respond to emergencies?",
-                answer: "For true emergencies (system failures, security breaches), we aim to respond within 1 hour, 24/7. Standard issues are typically addressed within 4-24 hours."
+                question: "How quickly can you respond to equipment emergencies?",
+                answer: "For equipment emergencies (system failures, critical breakdowns), we aim to respond within 1 hour, 24/7. Standard repairs are typically scheduled within 4-24 hours."
               }
             ].map((faq, index) => (
               <motion.div

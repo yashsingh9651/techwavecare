@@ -1,4 +1,5 @@
 "use client";
+import Link from 'next/link';
 import React, { useState, useEffect, useRef } from 'react';
 
 const WhyChooseUs = () => {
@@ -168,9 +169,9 @@ const WhyChooseUs = () => {
               Join hundreds of satisfied clients who trust us with their digital transformation journey.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
-              <button className="bg-blue-600 text-white px-4 md:px-6 py-2 md:py-3 rounded-full font-semibold hover:bg-neutral-950 transform hover:scale-105 transition-all duration-300 shadow-lg text-sm md:text-base">
+              <Link href={"/contact"} className="bg-blue-600 text-white px-4 md:px-6 py-2 md:py-3 rounded-full font-semibold hover:bg-neutral-950 transform hover:scale-105 transition-all duration-300 shadow-lg text-sm md:text-base">
                 Get Started Today
-              </button>
+              </Link>
               <button className="border-2 border-white text-white px-4 md:px-6 py-2 md:py-3 rounded-full font-semibold hover:bg-white hover:text-neutral-950 transition-all duration-300 text-sm md:text-base">
                 Schedule a Consultation
               </button>

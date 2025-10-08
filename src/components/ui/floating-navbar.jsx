@@ -17,13 +17,13 @@ const servicesList = [
   },
   { 
     id: 2, 
-    name: "Weak Signal Coverage", 
+    name: "Weak Signal Coverage Solutions", 
     href: "/services/signal-coverage",
     icon: "📡"
   },
   { 
     id: 3, 
-    name: "Printer Problems", 
+    name: "Printer Problem Resolution", 
     href: "/services/printer-problems",
     icon: "🖨️"
   },
@@ -31,31 +31,31 @@ const servicesList = [
     id: 4, 
     name: "Smart TV Setup & Streaming", 
     href: "/services/smart-tv-setup",
-    icon: "📺"
+    icon: "�"
   },
   { 
     id: 5, 
     name: "Cable TV Box Errors", 
     href: "/services/cable-tv-errors",
-    icon: "📦"
+    icon: "📡"
   },
   { 
     id: 6, 
-    name: "Laptop/PC Running Slow", 
+    name: "Computer Performance", 
     href: "/services/pc-performance",
     icon: "💻"
   },
   { 
     id: 7, 
     name: "Mobile Phone Setup", 
-    href: "/services/mobile-setup",
+    href: "/services/mobile-phone-setup",
     icon: "📱"
   },
   { 
     id: 8, 
     name: "Password Recovery", 
     href: "/services/password-recovery",
-    icon: "🔐"
+    icon: "�"
   },
   { 
     id: 9, 
@@ -71,15 +71,15 @@ const servicesList = [
   },
   { 
     id: 11, 
-    name: "Video Call Issues", 
-    href: "/services/video-calls",
-    icon: "📹"
+    name: "Video Conferencing", 
+    href: "/services/video-call-issues",
+    icon: "💻"
   },
   { 
     id: 12, 
-    name: "Email Sync Problems", 
-    href: "/services/email-sync",
-    icon: "✉️"
+    name: "Email Synchronization", 
+    href: "/services/email-syncing",
+    icon: "�"
   },
   { 
     id: 13, 
@@ -91,43 +91,43 @@ const servicesList = [
     id: 14, 
     name: "Software Installation", 
     href: "/services/software-installation",
-    icon: "💿"
+    icon: "�"
   },
   { 
     id: 15, 
-    name: "Office Printer Issues", 
+    name: "Office Printer Solutions", 
     href: "/services/office-printers",
-    icon: "🏢"
+    icon: "🖨️"
   },
   { 
     id: 16, 
-    name: "VPN Connection Drops", 
+    name: "VPN Connection Issues", 
     href: "/services/vpn-issues",
-    icon: "🛡️"
+    icon: "🔒"
   },
   { 
     id: 17, 
-    name: "Internet Outages", 
+    name: "Internet Outage Resolution", 
     href: "/services/internet-outages",
     icon: "🌐"
   },
   { 
     id: 18, 
-    name: "Electronics Surge Damage", 
-    href: "/services/surge-damage",
+    name: "Power Surge Protection", 
+    href: "/services/power-surge-protection",
     icon: "⚡"
   },
   { 
     id: 19, 
-    name: "Security System Issues", 
+    name: "Security System Support", 
     href: "/services/security-systems",
     icon: "🔒"
   },
   { 
     id: 20, 
-    name: "Smart Appliance Malfunctions", 
+    name: "Smart Appliance Issues", 
     href: "/services/smart-appliances",
-    icon: "🔧"
+    icon: "🏠"
   }
 ];
 
@@ -343,10 +343,10 @@ export const FloatingNav = ({
           )}
         </AnimatePresence>
 
-        {/* Contact Button - Right */}
+        {/* Contact Button - Updated text */}
         <div className="flex items-center">
           <button className="bg-white text-blue-600 text-xs md:text-sm font-medium px-3 md:px-6 py-2 rounded-full hover:bg-neutral-950 hover:text-white transform hover:scale-105 transition-all duration-300 shadow-lg font-inter">
-            <span>Contact</span>
+            <span>Book Service</span>
           </button>
         </div>
       </motion.div>

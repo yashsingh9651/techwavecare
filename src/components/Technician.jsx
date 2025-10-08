@@ -1,6 +1,5 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
-import Image from "next/image";
 
 const Technician = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -280,31 +279,6 @@ const Technician = () => {
               />
             )
           )}
-        </div>
-
-        {/* Bottom CTA */}
-        <div
-          className={`text-center mt-8 md:mt-12 transition-all duration-1000 delay-1000 transform ${
-            isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-          }`}
-        >
-          <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl md:rounded-3xl p-6 md:p-8 shadow-xl">
-            <h3 className="text-xl md:text-2xl font-bold text-white mb-3 md:mb-4">
-              Need Expert IT Support?
-            </h3>
-            <p className="text-gray-300 text-sm md:text-base mb-4 md:mb-6 max-w-2xl mx-auto">
-              Our certified technicians are ready to help you solve complex IT
-              challenges and optimize your technology infrastructure.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
-              <button className="bg-blue-600 text-white px-4 md:px-6 py-2 md:py-3 rounded-full font-semibold hover:bg-blue-700 transform hover:scale-105 transition-all duration-300 shadow-lg text-sm md:text-base">
-                Schedule Consultation
-              </button>
-              <button className="border-2 border-blue-400 text-blue-400 px-4 md:px-6 py-2 md:py-3 rounded-full font-semibold hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-300 text-sm md:text-base">
-                View All Services
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </section>
