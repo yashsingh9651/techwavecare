@@ -466,7 +466,7 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: `${service.title} - TechWaveCare Professional IT Services`,
+    title: `${service.title} - TechWaveCare Professional Service & Repair`,
     description: service.description,
     openGraph: {
       title: service.title,
@@ -494,10 +494,10 @@ export default function ServiceDetailPage({ params }) {
       url: "https://techwavecare.com",
     },
     areaServed: {
-      "@type": "Country",
-      name: "Canada",
+      "@type": "City",
+      name: "Toronto, Ontario, Canada",
     },
-    serviceType: "IT Support",
+    serviceType: "Equipment Repair and Maintenance",
     offers: {
       "@type": "Offer",
       description: service.pricing,
@@ -506,111 +506,135 @@ export default function ServiceDetailPage({ params }) {
   };
 
   return (
-    <div className="bg-neutral-950 min-h-screen pt-20">
-      <div className="container mx-auto px-4 py-20">
-        {/* Hero Section */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-            {service.title}
-          </h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed mb-8">
-            {service.description}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-blue-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transform hover:scale-105 transition-all duration-300 shadow-lg">
-              Book Service - {service.pricing}
-            </button>
-            <button className="border-2 border-blue-400 text-blue-400 px-8 py-3 rounded-full font-semibold hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-300">
-              Call (647) 123-4567
-            </button>
-          </div>
-        </div>
-
-        {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
-          {/* Problem Description */}
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8">
-            <h2 className="text-2xl font-bold text-white mb-4">The Problem</h2>
-            <p className="text-gray-300 mb-6 leading-relaxed">
-              {service.fullDescription}
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <div className="bg-neutral-950 min-h-screen pt-20">
+        <div className="container mx-auto px-4 py-20">
+          {/* Hero Section */}
+          <div className="text-center mb-16">
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
+              {service.title}
+            </h1>
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed mb-8">
+              {service.description}
             </p>
-            <h3 className="text-lg font-semibold text-blue-400 mb-4">
-              Common Causes:
-            </h3>
-            <ul className="space-y-2">
-              {service.commonCauses.map((cause, index) => (
-                <li key={index} className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-blue-400 rounded-full mt-2 flex-shrink-0"></div>
-                  <span className="text-gray-300">{cause}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <button className="bg-blue-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                Book Repair Service - {service.pricing}
+              </button>
+              <button className="border-2 border-blue-400 text-blue-400 px-8 py-3 rounded-full font-semibold hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-300">
+                Talk to Expert – Start Chat
+              </button>
+            </div>
           </div>
 
-          {/* Our Solutions */}
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8">
-            <h2 className="text-2xl font-bold text-white mb-4">
-              Our Solutions
+          {/* Main Content */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+            {/* Problem Description */}
+            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8">
+              <h2 className="text-2xl font-bold text-white mb-4">
+                Equipment Issue
+              </h2>
+              <p className="text-gray-300 mb-6 leading-relaxed">
+                {service.fullDescription}
+              </p>
+              <h3 className="text-lg font-semibold text-blue-400 mb-4">
+                Common Causes:
+              </h3>
+              <ul className="space-y-2">
+                {service.commonCauses.map((cause, index) => (
+                  <li key={index} className="flex items-start space-x-3">
+                    <div className="w-2 h-2 bg-blue-400 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-gray-300">{cause}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Our Solutions */}
+            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8">
+              <h2 className="text-2xl font-bold text-white mb-4">
+                Our Repair Services
+              </h2>
+              <p className="text-gray-300 mb-6">
+                Our certified technicians provide comprehensive repair and
+                maintenance solutions to get your equipment working perfectly
+                again.
+              </p>
+              <h3 className="text-lg font-semibold text-blue-400 mb-4">
+                What We Repair:
+              </h3>
+              <ul className="space-y-3">
+                {service.solutions.map((solution, index) => (
+                  <li key={index} className="flex items-start space-x-3">
+                    <svg
+                      className="w-5 h-5 text-green-400 mt-0.5 flex-shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    <span className="text-gray-300">{solution}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* CTA Section */}
+          <div className="text-center bg-blue-600 rounded-3xl p-12">
+            <h2 className="text-3xl font-bold text-white mb-4">
+              {service.callToAction}
             </h2>
-            <p className="text-gray-300 mb-6">
-              Our certified technicians provide comprehensive solutions to get
-              your technology working perfectly again.
+            <p className="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
+              Don't let equipment problems slow you down. Our expert repair
+              technicians are ready to help you get your devices working
+              perfectly again - quickly and efficiently.
             </p>
-            <h3 className="text-lg font-semibold text-blue-400 mb-4">
-              What We Do:
-            </h3>
-            <ul className="space-y-3">
-              {service.solutions.map((solution, index) => (
-                <li key={index} className="flex items-start space-x-3">
-                  <svg
-                    className="w-5 h-5 text-green-400 mt-0.5 flex-shrink-0"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  <span className="text-gray-300">{solution}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <button className="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                Book Repair Service Now
+              </button>
+              <button className="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition-all duration-300">
+                Request Service Quote
+              </button>
+            </div>
           </div>
-        </div>
 
-        {/* CTA Section */}
-        <div className="text-center bg-blue-600 rounded-3xl p-12">
-          <h2 className="text-3xl font-bold text-white mb-4">
-            {service.callToAction}
-          </h2>
-          <p className="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
-            Don't let technology problems slow you down. Our expert technicians
-            are ready to help you get back on track quickly and efficiently.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transform hover:scale-105 transition-all duration-300 shadow-lg">
-              Schedule Service Now
-            </button>
-            <button className="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition-all duration-300">
-              Get Free Quote
-            </button>
+          {/* Disclaimer */}
+          <div className="text-center mb-12">
+            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 max-w-4xl mx-auto">
+              <p className="text-sm text-gray-400">
+                <strong>Independent Service Provider:</strong> TechWaveCare is
+                an independent equipment repair and maintenance provider. We are
+                not affiliated with or endorsed by any manufacturer or brand
+                mentioned. We provide third-party repair and installation
+                services. All brand names and trademarks are the property of
+                their respective owners.
+              </p>
+            </div>
           </div>
-        </div>
 
-        {/* Back to Services */}
-        <div className="text-center mt-12">
-          <a
-            href="/services"
-            className="text-blue-400 hover:text-blue-300 transition-colors"
-          >
-            ← Back to All Services
-          </a>
+          {/* Back to Services */}
+          <div className="text-center mt-12">
+            <a
+              href="/services"
+              className="text-blue-400 hover:text-blue-300 transition-colors"
+            >
+              ← Back to All Services
+            </a>
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
