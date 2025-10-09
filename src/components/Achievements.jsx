@@ -119,7 +119,7 @@ const Achievements = () => {
   return (
     <section 
       ref={bannerRef}
-      className="relative w-full overflow-hidden bg-gradient-to-r from-blue-900 via-blue-800 to-blue-900 py-12 md:py-16 lg:py-20"
+      className="relative w-full overflow-hidden bg-gradient-to-r from-blue-600 via-blue-700 to-blue-600 py-12 md:py-16 lg:py-20"
     >
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">

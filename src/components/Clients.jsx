@@ -31,7 +31,7 @@ export function Clients() {
   return (
     <div
       ref={clientsRef}
-      className={`rounded-md antialiased relative overflow-hidden transition-all duration-1000 transform ${
+      className={`rounded-md antialiased relative overflow-hidden transition-all border-b border-b-neutral-700 duration-1000 transform ${
         isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
       }`}>
       <InfiniteMovingCards items={images} direction="right" speed="slow" />

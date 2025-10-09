@@ -181,30 +181,23 @@ export default function Services() {
   return (
     <div
       ref={servicesRef}
-      className="relative w-full overflow-hidden bg-neutral-950"
+      className="relative w-full overflow-hidden bg-white/90"
     >
-      <div className="container text-white mx-auto h-full w-full px-4 md:px-6 lg:px-10 py-8 md:py-12 lg:py-20">
+      <div className="container text-neutral-950 mx-auto h-full w-full px-4 md:px-6 lg:px-10 py-8 md:py-12 lg:py-20">
         <div className="text-center relative z-50 mb-16 animate-fade-up">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            Our <span className="text-blue-400">Repair & Maintenance</span>{" "}
+          <h2 className="text-4xl md:text-5xl font-bold text-neutral-950 mb-6">
+            Our <span className="text-blue-600">Repair & Maintenance</span>{" "}
             Services
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed animate-fade-up-delay-200">
+          <p className="text-xl text-neutral-800 max-w-3xl mx-auto leading-relaxed animate-fade-up-delay-200">
             Professional IT equipment repair, installation, and maintenance
             services. We fix what's broken and keep your technology running
             smoothly.
           </p>
         </div>
         <h1
-          className={`text-sm md:text-lg relative z-20 max-w-fit transition-all duration-1000 transform ${
-            isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-          }`}
-        >
-          Our Services
-        </h1>
-        <h1
           className={cn(
-            `text-2xl md:text-4xl lg:text-5xl my-4 md:my-6 font-semibold max-w-fit text-blue-500 relative z-20 transition-all duration-1000 delay-200 transform ${
+            `text-2xl md:text-4xl lg:text-5xl my-4 md:my-6 font-semibold max-w-fit text-blue-600 relative z-20 transition-all duration-1000 delay-200 transform ${
               isVisible
                 ? "translate-y-0 opacity-100"
                 : "translate-y-8 opacity-0"
@@ -235,25 +228,25 @@ export default function Services() {
               href={service.href}
               className="group block hover:-translate-y-2 duration-500 w-full"
             >
-              <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl md:rounded-2xl p-4 md:p-6 hover:bg-white/10 transition-all duration-300 cursor-pointer h-full flex flex-col">
+              <div className="bg-black/5 backdrop-blur-sm border border-black/10 rounded-xl md:rounded-2xl p-4 md:p-6 hover:bg-black/10 transition-all duration-300 cursor-pointer h-full flex flex-col">
                 {/* Icon */}
-                <div className="text-blue-400 group-hover:text-blue-300 transition-colors mb-4 text-2xl">
+                <div className="text-blue-600 group-hover:text-blue-300 transition-colors mb-4 text-2xl">
                   {service.icon}
                 </div>
 
                 {/* Content */}
                 <div className="flex-1">
-                  <h3 className="text-lg md:text-xl font-bold text-white group-hover:text-blue-100 transition-colors mb-3">
+                  <h3 className="text-lg md:text-xl font-bold text-neutral-950 group-hover:text-black transition-colors mb-3">
                     {service.title}
                   </h3>
-                  <p className="text-gray-400 text-sm md:text-base leading-relaxed group-hover:text-gray-300 transition-colors">
+                  <p className="text-neutral-600 text-sm md:text-base leading-relaxed group-hover:text-neutral-800 transition-colors">
                     {service.description}
                   </p>
                 </div>
 
                 {/* Arrow */}
                 <div className="opacity-0 group-hover:opacity-100 flex justify-end mt-4 transition-opacity duration-300">
-                  <div className="bg-blue-500 p-2 rounded-full text-white">
+                  <div className="bg-blue-500 p-2 rounded-full text-neutral-950">
                     <svg
                       className="w-4 h-4"
                       fill="none"
@@ -280,24 +273,24 @@ export default function Services() {
             isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
           }`}
         >
-          <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 shadow-xl">
-            <h3 className="text-2xl font-bold text-white mb-4">
+          <div className="bg-black/5 backdrop-blur-md border border-black/10 rounded-3xl p-8 shadow-xl">
+            <h3 className="text-2xl font-bold text-neutral-950 mb-4">
               Don't See Your Problem Listed?
             </h3>
-            <p className="text-gray-300 text-base mb-6 max-w-2xl mx-auto">
+            <p className="text-neutral-800 text-base mb-6 max-w-2xl mx-auto">
               Our experienced technicians can help with virtually any technology
               issue. Contact us for a free consultation.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/contact"
-                className="bg-blue-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-neutral-950 transform hover:scale-105 transition-all duration-300 shadow-lg"
+                className="bg-blue-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-blue-700 transform hover:scale-105 transition-all duration-300 shadow-lg"
               >
                 Get Consultation
               </Link>
               <Link
                 href="tel:6471234567"
-                className="border-2 border-white text-white px-6 py-3 rounded-full font-semibold hover:bg-white hover:text-neutral-950 transition-all duration-300"
+                className="border-2 border-black/10 text-neutral-950 px-6 py-3 rounded-full font-semibold hover:bg-white hover:text-neutral-950 transition-all duration-300"
               >
                 Call Now: (647) 123-4567
               </Link>

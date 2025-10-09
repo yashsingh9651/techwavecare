@@ -68,8 +68,8 @@ const Experience = () => {
     return () => clearInterval(interval);
   }, [testimonials.length]);
   return (
-    <section ref={experienceRef} className="relative w-full overflow-hidden bg-neutral-950">
-      <div className="relative z-20 text-white">
+    <section ref={experienceRef} className="relative w-full overflow-hidden bg-white">
+      <div className="relative z-20 text-neutral-950">
         <div className="container mx-auto px-4 md:px-6 lg:px-10 py-8 md:py-12 lg:py-20 grid md:grid-cols-2 gap-6 md:gap-10 items-center">
           {/* Hero Text and Image */}
           <div className={`space-y-4 md:space-y-6 transition-all duration-1000 transform ${
@@ -78,13 +78,13 @@ const Experience = () => {
             <div className={`transition-all duration-1000 delay-200 transform ${
               isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
             }`}>
-              <h3 className="text-sm md:text-lg text-blue-400 mb-2 font-medium">Our Experience</h3>
-              <h2 className="text-2xl md:text-3xl lg:text-5xl font-bold text-white mb-4 md:mb-6 leading-tight">
-                For over <span className="text-blue-400">15 Years</span>, We've provided vital IT Support For Clients
+              <h3 className="text-sm md:text-lg text-blue-600 mb-2 font-medium">Our Experience</h3>
+              <h2 className="text-2xl md:text-3xl lg:text-5xl font-bold text-neutral-950 mb-4 md:mb-6 leading-tight">
+                For over <span className="text-blue-600">15 Years</span>, We've provided vital IT Support For Clients
               </h2>
             </div>
             
-            <p className={`text-sm md:text-base lg:text-lg text-gray-300 leading-relaxed transition-all duration-1000 delay-400 transform ${
+            <p className={`text-sm md:text-base lg:text-lg text-neutral-800 leading-relaxed transition-all duration-1000 delay-400 transform ${
               isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
             }`}>
               At TechWaveCare, we are committed to delivering top-tier IT
@@ -102,7 +102,7 @@ const Experience = () => {
                 </button>
               </Link>
               <Link href="/about">
-                <button className="px-6 md:px-8 cursor-pointer py-2 md:py-3 border-2 border-white/30 text-white font-semibold rounded-full backdrop-blur-md hover:bg-white/10 hover:border-white/50 transition-all duration-300 text-sm md:text-base">
+                <button className="px-6 md:px-8 cursor-pointer py-2 md:py-3 border-2 border-black/10 text-neutral-950 font-semibold rounded-full backdrop-blur-md hover:bg-black/5 hover:border-white/50 transition-all duration-300 text-sm md:text-base">
                   Learn More
                 </button>
               </Link>
@@ -116,7 +116,7 @@ const Experience = () => {
             <Image src="/testimonial.jpg" className='object-cover w-full h-64 md:h-full rounded-lg' alt="Team Image" width={500} height={500} />
             {/* Decorative elements */}
             <div className="absolute -top-2 md:-top-4 -right-2 md:-right-4 w-6 h-6 md:w-8 md:h-8 bg-blue-500 rounded-full opacity-60 animate-pulse"></div>
-            <div className="absolute -bottom-2 md:-bottom-4 -left-2 md:-left-4 w-6 h-6 md:w-8 md:h-8 bg-white rounded-full opacity-40 animate-pulse delay-1000"></div>
+            <div className="absolute -bottom-2 md:-bottom-4 -left-2 md:-left-4 w-6 h-6 md:w-8 md:h-8 bg-black/30 rounded-full opacity-40 animate-pulse delay-1000"></div>
           </div>
         </div>
 
@@ -126,7 +126,7 @@ const Experience = () => {
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
           }`}>
             <h3 className="text-sm md:text-lg text-blue-400 mb-2 font-medium">What Our Clients Say</h3>
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white">Client Testimonials</h2>
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-neutral-950">Client Testimonials</h2>
           </div>
           
           <div className={`grid md:grid-cols-5 gap-6 md:gap-8 items-center transition-all duration-1000 delay-1200 transform ${
@@ -134,7 +134,7 @@ const Experience = () => {
           }`}>
             {/* Main Testimonial */}
             <div className="md:col-span-4">
-              <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl md:rounded-2xl p-4 md:p-6 lg:p-8 min-h-[250px] md:min-h-[280px] relative overflow-hidden">
+              <div className="bg-black/5 backdrop-blur-sm border border-black/10 rounded-xl md:rounded-2xl p-4 md:p-6 lg:p-8 min-h-[250px] md:min-h-[280px] relative overflow-hidden">
                 <div className="flex mb-4 md:mb-6">
                   {[...Array(5)].map((_, i) => (
                     <svg key={i} className="w-4 h-4 md:w-5 md:h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
@@ -156,7 +156,7 @@ const Experience = () => {
                             : 'opacity-0 translate-x-full'
                       }`}
                     >
-                      <blockquote className="text-base md:text-lg lg:text-xl text-gray-200 font-medium mb-4 md:mb-6 leading-relaxed">
+                      <blockquote className="text-base md:text-lg lg:text-xl text-neutral-900 font-medium mb-4 md:mb-6 leading-relaxed">
                         "{testimonial.quote}"
                       </blockquote>
                       
@@ -165,8 +165,8 @@ const Experience = () => {
                           {testimonial.initials}
                         </div>
                         <div>
-                          <p className="font-semibold text-white text-sm md:text-base">{testimonial.name}</p>
-                          <p className="text-xs md:text-sm text-gray-400">{testimonial.role}</p>
+                          <p className="font-semibold text-neutral-950 text-sm md:text-base">{testimonial.name}</p>
+                          <p className="text-xs md:text-sm text-neutral-800">{testimonial.role}</p>
                         </div>
                       </div>
                     </div>
@@ -176,7 +176,7 @@ const Experience = () => {
                 {/* Navigation Arrows */}
                 <button
                   onClick={() => setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length)}
-                  className="absolute backdrop-blur-md rounded-full p-1.5 md:p-2 cursor-pointer left-2 md:left-4 top-1/2 transform -translate-y-1/2 text-white/60 hover:text-white transition-colors duration-200"
+                  className="absolute backdrop-blur-md rounded-full p-1.5 md:p-2 cursor-pointer left-2 md:left-4 top-1/2 transform -translate-y-1/2 text-black/60 hover:text-black transition-colors duration-200"
                 >
                   <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -184,7 +184,7 @@ const Experience = () => {
                 </button>
                 <button
                   onClick={() => setCurrentTestimonial((prev) => (prev + 1) % testimonials.length)}
-                  className="absolute backdrop-blur-md rounded-full p-1.5 md:p-2 cursor-pointer right-2 md:right-4 top-1/2 transform -translate-y-1/2 text-white/60 hover:text-white transition-colors duration-200"
+                  className="absolute backdrop-blur-md rounded-full p-1.5 md:p-2 cursor-pointer right-2 md:right-4 top-1/2 transform -translate-y-1/2 text-black/60 hover:text-black transition-colors duration-200"
                 >
                   <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -195,7 +195,7 @@ const Experience = () => {
             
             {/* Review Cards */}
             <div className="space-y-4 md:space-y-6">
-              <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl md:rounded-2xl p-4 md:p-6">
+              <div className="bg-black/5 backdrop-blur-sm border border-black/10 rounded-xl md:rounded-2xl p-4 md:p-6">
                 <div className="text-center">
                   <div className="text-xl md:text-2xl font-bold text-blue-400 mb-2">Google</div>
                   <div className="flex justify-center mb-2">
@@ -205,12 +205,12 @@ const Experience = () => {
                       </svg>
                     ))}
                   </div>
-                  <p className="text-white font-bold text-base md:text-lg">4.8/5</p>
-                  <p className="text-xs text-gray-400">254 Google reviews</p>
+                  <p className="text-neutral-950 font-bold text-base md:text-lg">4.8/5</p>
+                  <p className="text-xs text-neutral-800">254 Google reviews</p>
                 </div>
               </div>
               
-              <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl md:rounded-2xl p-4 md:p-6">
+              <div className="bg-black/5 backdrop-blur-sm border border-black/10 rounded-xl md:rounded-2xl p-4 md:p-6">
                 <div className="text-center">
                   <div className="text-xl md:text-2xl font-bold text-green-400 mb-2">Trustpilot</div>
                   <div className="flex justify-center mb-2">
@@ -220,8 +220,8 @@ const Experience = () => {
                       </svg>
                     ))}
                   </div>
-                  <p className="text-white font-bold text-base md:text-lg">Excellent</p>
-                  <p className="text-xs text-gray-400">Based on 189 reviews</p>
+                  <p className="text-neutral-950 font-bold text-base md:text-lg">Excellent</p>
+                  <p className="text-xs text-neutral-800">Based on 189 reviews</p>
                 </div>
               </div>
             </div>

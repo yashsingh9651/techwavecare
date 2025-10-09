@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 const serviceDetails = {
@@ -511,20 +512,20 @@ export default function ServiceDetailPage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
-      <div className="bg-neutral-950 min-h-screen pt-20">
+      <div className="bg-white min-h-screen pt-20">
         <div className="container mx-auto px-4 py-20">
           {/* Hero Section */}
           <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
+            <h1 className="text-4xl md:text-6xl font-bold text-neutral-950 mb-6">
               {service.title}
             </h1>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed mb-8">
+            <p className="text-xl text-neutral-800 max-w-3xl mx-auto leading-relaxed mb-8">
               {service.description}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="bg-blue-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transform hover:scale-105 transition-all duration-300 shadow-lg">
+              <Link href="/contact" className="bg-blue-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transform hover:scale-105 transition-all duration-300 shadow-lg">
                 Book Repair Service - {service.pricing}
-              </button>
+              </Link>
               <button className="border-2 border-blue-400 text-blue-400 px-8 py-3 rounded-full font-semibold hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all duration-300">
                 Talk to Expert – Start Chat
               </button>
@@ -534,44 +535,44 @@ export default function ServiceDetailPage({ params }) {
           {/* Main Content */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
             {/* Problem Description */}
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8">
-              <h2 className="text-2xl font-bold text-white mb-4">
+            <div className="bg-black/5 backdrop-blur-sm border border-black/10 rounded-2xl p-8">
+              <h2 className="text-2xl font-bold text-neutral-950 mb-4">
                 Equipment Issue
               </h2>
-              <p className="text-gray-300 mb-6 leading-relaxed">
+              <p className="text-neutral-800 mb-6 leading-relaxed">
                 {service.fullDescription}
               </p>
-              <h3 className="text-lg font-semibold text-blue-400 mb-4">
+              <h3 className="text-lg font-semibold text-blue-600 mb-4">
                 Common Causes:
               </h3>
               <ul className="space-y-2">
                 {service.commonCauses.map((cause, index) => (
                   <li key={index} className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-blue-400 rounded-full mt-2 flex-shrink-0"></div>
-                    <span className="text-gray-300">{cause}</span>
+                    <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
+                    <span className="text-neutral-800">{cause}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
             {/* Our Solutions */}
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8">
-              <h2 className="text-2xl font-bold text-white mb-4">
+            <div className="bg-black/5 backdrop-blur-sm border border-black/10 rounded-2xl p-8">
+              <h2 className="text-2xl font-bold text-neutral-950 mb-4">
                 Our Repair Services
               </h2>
-              <p className="text-gray-300 mb-6">
+              <p className="text-neutral-800 mb-6">
                 Our certified technicians provide comprehensive repair and
                 maintenance solutions to get your equipment working perfectly
                 again.
               </p>
-              <h3 className="text-lg font-semibold text-blue-400 mb-4">
+              <h3 className="text-lg font-semibold text-blue-600 mb-4">
                 What We Repair:
               </h3>
               <ul className="space-y-3">
                 {service.solutions.map((solution, index) => (
                   <li key={index} className="flex items-start space-x-3">
                     <svg
-                      className="w-5 h-5 text-green-400 mt-0.5 flex-shrink-0"
+                      className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -583,7 +584,7 @@ export default function ServiceDetailPage({ params }) {
                         d="M5 13l4 4L19 7"
                       />
                     </svg>
-                    <span className="text-gray-300">{solution}</span>
+                    <span className="text-neutral-800">{solution}</span>
                   </li>
                 ))}
               </ul>
@@ -611,9 +612,9 @@ export default function ServiceDetailPage({ params }) {
           </div>
 
           {/* Disclaimer */}
-          <div className="text-center mb-12">
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 max-w-4xl mx-auto">
-              <p className="text-sm text-gray-400">
+          <div className="text-center my-12">
+            <div className="bg-black/5 backdrop-blur-sm border border-black/10 rounded-xl p-6 max-w-4xl mx-auto">
+              <p className="text-sm text-neutral-800">
                 <strong>Independent Service Provider:</strong> TechWaveCare is
                 an independent equipment repair and maintenance provider. We are
                 not affiliated with or endorsed by any manufacturer or brand
@@ -628,7 +629,7 @@ export default function ServiceDetailPage({ params }) {
           <div className="text-center mt-12">
             <a
               href="/services"
-              className="text-blue-400 hover:text-blue-300 transition-colors"
+              className="text-blue-600 hover:text-blue-500 transition-colors"
             >
               ← Back to All Services
             </a>

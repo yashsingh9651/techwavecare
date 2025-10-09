@@ -172,7 +172,7 @@ export const FloatingNav = ({
           duration: 0.2,
         }}
         className={cn(
-          "flex w-full fixed top-0 left-0 right-0 bg-blue-600 px-4 md:px-6 border-b border-neutral-950 shadow-lg z-[5000] py-3 md:py-4 items-center justify-between",
+          "flex w-full fixed top-0 left-0 right-0 bg-blue-600 px-4 md:px-6 shadow-lg z-[5000] py-3 md:py-4 items-center justify-between",
           className
         )}>
         {/* Brand Name - Left */}
@@ -345,7 +345,7 @@ export const FloatingNav = ({
 
         {/* Contact Button - Updated text */}
         <div className="flex items-center">
-          <button className="bg-white text-blue-600 text-xs md:text-sm font-medium px-3 md:px-6 py-2 rounded-full hover:bg-neutral-950 hover:text-white transform hover:scale-105 transition-all duration-300 shadow-lg font-inter">
+          <button className="bg-white text-blue-600 text-xs md:text-sm font-medium px-3 md:px-6 py-2 rounded-full transform hover:scale-105 transition-all duration-300 shadow-lg font-inter">
             <span>Book Service</span>
           </button>
         </div>

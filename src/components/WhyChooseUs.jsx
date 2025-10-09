@@ -74,13 +74,13 @@ const WhyChooseUs = () => {
   return (
     <section 
       ref={sectionRef}
-      className="relative w-full py-16 md:py-20 bg-neutral-950 overflow-hidden"
+      className="relative w-full py-16 md:py-20 bg-white overflow-hidden"
     >
       {/* Background Decorations */}
       <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-20 left-10 w-32 h-32 bg-blue-600 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-40 h-40 bg-blue-600 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-600 rounded-full blur-3xl" />
+        <div className="absolute top-20 left-10 w-32 h-32 bg-black rounded-full blur-3xl" />
+        <div className="absolute bottom-20 right-10 w-40 h-40 bg-black rounded-full blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-black rounded-full blur-3xl" />
       </div>
 
       <div className="relative z-10 container mx-auto px-4 md:px-10">
@@ -94,14 +94,14 @@ const WhyChooseUs = () => {
             Why Choose TechWave Care
           </h3>
           <h2 
-            className={`text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4 md:mb-6 transition-all duration-1000 delay-200 transform ${
+            className={`text-2xl md:text-3xl lg:text-4xl font-bold text-neutral-950 mb-4 md:mb-6 transition-all duration-1000 delay-200 transform ${
               isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
             }`}
           >
             Your Success is Our <span className="text-blue-600">Priority</span>
           </h2>
           <p 
-            className={`text-base md:text-lg text-white max-w-3xl mx-auto leading-relaxed transition-all duration-1000 delay-400 transform ${
+            className={`text-base md:text-lg text-neutral-800 max-w-3xl mx-auto leading-relaxed transition-all duration-1000 delay-400 transform ${
               isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
             }`}
           >
@@ -114,7 +114,7 @@ const WhyChooseUs = () => {
           {expertiseCards.map((card, index) => (
             <div
               key={index}
-              className={`group bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 shadow-lg hover:shadow-2xl hover:bg-white/15 transition-all duration-500 transform hover:-translate-y-2 ${
+              className={`group bg-black/5 backdrop-blur-md border border-black/10 rounded-2xl p-6 shadow-lg hover:shadow-2xl hover:bg-black/10 transition-all duration-500 transform hover:-translate-y-2 ${
                 isVisible 
                   ? 'translate-y-0 opacity-100' 
                   : 'translate-y-12 opacity-0'
@@ -124,23 +124,23 @@ const WhyChooseUs = () => {
               }}
             >
               {/* Icon */}
-              <div className="flex items-center justify-center w-12 h-12 md:w-16 md:h-16 bg-white/10 rounded-xl mb-3 md:mb-4 group-hover:scale-110 transition-transform duration-300 mx-auto">
+              <div className="flex items-center justify-center w-12 h-12 md:w-16 md:h-16 bg-black/10 rounded-xl mb-3 md:mb-4 group-hover:scale-110 transition-transform duration-300 mx-auto">
                 {card.icon}
               </div>
 
               {/* Content */}
-              <h3 className="text-lg md:text-xl font-bold text-white mb-2 md:mb-3 group-hover:text-blue-600 transition-colors duration-300 text-center">
+              <h3 className="text-lg md:text-xl font-bold text-neutral-950 mb-2 md:mb-3 group-hover:text-blue-600 transition-colors duration-300 text-center">
                 {card.title}
               </h3>
               
-              <p className="text-white text-sm leading-relaxed mb-3 md:mb-4 text-center px-2">
+              <p className="text-neutral-800 text-sm leading-relaxed mb-3 md:mb-4 text-center px-2">
                 {card.description}
               </p>
 
               {/* Features List */}
               <ul className="space-y-2">
                 {card.features.slice(0, 3).map((feature, featureIndex) => (
-                  <li key={featureIndex} className="flex items-center text-white">
+                  <li key={featureIndex} className="flex items-center text-neutral-800">
                     <svg className="w-4 h-4 text-blue-600 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
@@ -150,7 +150,7 @@ const WhyChooseUs = () => {
               </ul>
 
               {/* Hover Gradient Effect */}
-              <div className="absolute inset-0 bg-blue-600/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+              <div className="absolute inset-0 bg-black/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
             </div>
           ))}
         </div>
@@ -161,18 +161,18 @@ const WhyChooseUs = () => {
             isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
           }`}
         >
-          <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 md:p-8 shadow-xl">
-            <h3 className="text-xl md:text-2xl font-bold text-white mb-3 md:mb-4">
+          <div className="bg-black/5 backdrop-blur-md border border-black/10 rounded-3xl p-6 md:p-8 shadow-xl">
+            <h3 className="text-xl md:text-2xl font-bold text-neutral-950 mb-3 md:mb-4">
               Ready to Experience the Difference?
             </h3>
-            <p className="text-white text-sm md:text-base mb-4 md:mb-6 max-w-2xl mx-auto">
+            <p className="text-neutral-950 text-sm md:text-base mb-4 md:mb-6 max-w-2xl mx-auto">
               Join hundreds of satisfied clients who trust us with their digital transformation journey.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
-              <Link href={"/contact"} className="bg-blue-600 text-white px-4 md:px-6 py-2 md:py-3 rounded-full font-semibold hover:bg-neutral-950 transform hover:scale-105 transition-all duration-300 shadow-lg text-sm md:text-base">
+              <Link href={"/contact"} className="bg-blue-600 text-white px-4 md:px-6 py-2 md:py-3 rounded-full font-semibold hover:bg-blue-700 transform hover:scale-105 transition-all duration-300 shadow-lg text-sm md:text-base">
                 Get Started Today
               </Link>
-              <button className="border-2 border-white text-white px-4 md:px-6 py-2 md:py-3 rounded-full font-semibold hover:bg-white hover:text-neutral-950 transition-all duration-300 text-sm md:text-base">
+              <button className="border-2 border-neutral-950text-neutral-950 text-neutral-950 px-4 md:px-6 py-2 md:py-3 rounded-full font-semibold hover:bg-white hover:text-neutral-950 transition-all duration-300 text-sm md:text-base">
                 Schedule a Consultation
               </button>
             </div>

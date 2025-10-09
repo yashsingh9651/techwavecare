@@ -109,16 +109,53 @@ const ContactPage = () => {
     "Ajax", "Whitby", "Oshawa", "Milton", "Georgetown"
   ];
 
+  const faqData = [
+    {
+      question: "Do you provide on-site repair services?",
+      answer: "Yes! We provide on-site repair services throughout Toronto & GTA. We bring our tools and expertise directly to your location for convenient equipment repair."
+    },
+    {
+      question: "What are your repair service rates?",
+      answer: "Our rates vary by service type. Basic equipment repair starts at $89, with emergency rates for urgent issues. Contact us for a detailed repair quote."
+    },
+    {
+      question: "Do you repair both business and home equipment?",
+      answer: "Absolutely! Our technicians repair equipment for both residential and commercial clients. We service all major brands and equipment types."
+    },
+    {
+      question: "How quickly can you respond to equipment emergencies?",
+      answer: "For equipment emergencies (system failures, critical breakdowns), we aim to respond within 1 hour, 24/7. Standard repairs are typically scheduled within 4-24 hours."
+    }
+  ];
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqData.map(faq => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer
+      }
+    }))
+  };
+
   return (
-    <div className="bg-neutral-950 min-h-screen pt-20">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <div className="bg-white min-h-screen pt-20">
       {/* Hero Section */}
       <section className="py-16 md:py-20">
         <div className="container mx-auto px-4 md:px-6 lg:px-10">
           <div className="text-center animate-fade-up">
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-              Get Professional <span className="text-blue-400">Repair Service Today</span>
+            <h1 className="text-4xl md:text-6xl font-bold text-neutral-950 mb-6">
+              Get Professional <span className="text-blue-600">Repair Service Today</span>
             </h1>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl text-neutral-800 max-w-3xl mx-auto leading-relaxed">
               Local IT equipment repair and maintenance in Toronto & GTA. Professional installation, 
               repair, and maintenance services for your business and home equipment.
             </p>
@@ -129,7 +166,7 @@ const ContactPage = () => {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="bg-red-600 text-white p-4 rounded-2xl mb-12 text-center"
+            className="bg-red-600 text-white p-4 rounded-2xl my-12 text-center"
           >
             <div className="flex items-center justify-center space-x-3 mb-2">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -170,7 +207,7 @@ const ContactPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 text-center hover:bg-white/15 transition-all duration-300"
+                className="bg-black/10 backdrop-blur-md border border-black/20 rounded-2xl p-6 text-center hover:bg-black/15 transition-all duration-300"
               >
                 <div className="text-blue-200 mb-4 flex justify-center">
                   {method.icon}
@@ -198,9 +235,9 @@ const ContactPage = () => {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
-              className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8"
+              className="bg-black/5 backdrop-blur-sm border border-black/10 rounded-2xl p-8"
             >
-              <h2 className="text-2xl font-bold text-white mb-6">Book a Service</h2>
+              <h2 className="text-2xl font-bold text-neutral-950 mb-6">Book a Service</h2>
               
               {submitStatus === "success" && (
                 <div className="bg-green-600/20 border border-green-500 text-green-400 p-4 rounded-lg mb-6">
@@ -212,52 +249,52 @@ const ContactPage = () => {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-white text-sm font-semibold mb-2">Full Name *</label>
+                    <label className="block text-neutral-950 text-sm font-semibold mb-2">Full Name *</label>
                     <input
                       type="text"
                       name="name"
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-4 py-3 bg-black/10 border border-black/20 rounded-lg text-neutral-950 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                       placeholder="Enter your full name"
                     />
                   </div>
                   <div>
-                    <label className="block text-white text-sm font-semibold mb-2">Phone Number *</label>
+                    <label className="block text-neutral-950 text-sm font-semibold mb-2">Phone Number *</label>
                     <input
                       type="tel"
                       name="phone"
                       value={formData.phone}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-4 py-3 bg-black/10 border border-black/20 rounded-lg text-neutral-950 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                       placeholder="(647) 123-4567"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-white text-sm font-semibold mb-2">Email Address *</label>
+                  <label className="block text-neutral-950 text-sm font-semibold mb-2">Email Address *</label>
                   <input
                     type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-4 py-3 bg-black/10 border border-black/20 rounded-lg text-neutral-950 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     placeholder="your.email@example.com"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-white text-sm font-semibold mb-2">Service Needed</label>
+                    <label className="block text-neutral-950 text-sm font-semibold mb-2">Service Needed</label>
                     <select
                       name="service"
                       value={formData.service}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-4 py-3 bg-black/10 border border-black/20 rounded-lg text-neutral-950 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     >
                       <option value="">Select a service</option>
                       {services.map((service, index) => (
@@ -266,12 +303,12 @@ const ContactPage = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-white text-sm font-semibold mb-2">Urgency Level</label>
+                    <label className="block text-neutral-950 text-sm font-semibold mb-2">Urgency Level</label>
                     <select
                       name="urgency"
                       value={formData.urgency}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-4 py-3 bg-black/10 border border-black/20 rounded-lg text-neutral-950 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     >
                       <option value="">Select urgency</option>
                       <option value="low">Low - Within a week</option>
@@ -283,14 +320,14 @@ const ContactPage = () => {
                 </div>
 
                 <div>
-                  <label className="block text-white text-sm font-semibold mb-2">Describe Your Equipment Issue *</label>
+                  <label className="block text-neutral-950 text-sm font-semibold mb-2">Describe Your Equipment Issue *</label>
                   <textarea
                     name="message"
                     value={formData.message}
                     onChange={handleInputChange}
                     required
                     rows={4}
-                    className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                    className="w-full px-4 py-3 bg-black/10 border border-black/20 rounded-lg text-neutral-950 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
                     placeholder="Please describe your equipment issue in detail. Include the device model, what's not working, and when the problem started."
                   />
                 </div>
@@ -298,7 +335,7 @@ const ContactPage = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
+                  className="w-full bg-blue-600 cursor-pointer text-white py-3 rounded-lg font-semibold hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
                 >
                   {isSubmitting ? (
                     <>
@@ -323,83 +360,83 @@ const ContactPage = () => {
               className="space-y-8"
             >
               {/* Business Hours */}
-              <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6">
-                <h3 className="text-xl font-bold text-white mb-4">Business Hours</h3>
+              <div className="bg-black/5 backdrop-blur-sm border border-black/10 rounded-2xl p-6">
+                <h3 className="text-xl font-bold text-neutral-950 mb-4">Business Hours</h3>
                 <div className="space-y-3">
                   <div className="flex justify-between">
-                    <span className="text-gray-400">Monday - Friday</span>
-                    <span className="text-white font-semibold">8:00 AM - 8:00 PM</span>
+                    <span className="text-neutral-800">Monday - Friday</span>
+                    <span className="text-neutral-950 font-semibold">8:00 AM - 8:00 PM</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-400">Saturday - Sunday</span>
-                    <span className="text-white font-semibold">10:00 AM - 6:00 PM</span>
+                    <span className="text-neutral-800">Saturday - Sunday</span>
+                    <span className="text-neutral-950 font-semibold">10:00 AM - 6:00 PM</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-400">Emergency Support</span>
+                    <span className="text-neutral-800">Emergency Assistance</span>
                     <span className="text-green-400 font-semibold">24/7 Available</span>
                   </div>
                 </div>
               </div>
 
               {/* Service Areas */}
-              <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6">
-                <h3 className="text-xl font-bold text-white mb-4">Service Areas</h3>
-                <p className="text-gray-400 mb-4">We provide on-site and remote support across the Greater Toronto Area:</p>
+              <div className="bg-black/5 backdrop-blur-sm border border-black/10 rounded-2xl p-6">
+                <h3 className="text-xl font-bold text-neutral-950 mb-4">Service Areas</h3>
+                <p className="text-neutral-800 mb-4">We provide on-site and remote support across the Greater Toronto Area:</p>
                 <div className="grid grid-cols-2 gap-2">
                   {serviceAreas.map((area, index) => (
                     <div key={index} className="flex items-center space-x-2">
-                      <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
-                      <span className="text-gray-300 text-sm">{area}</span>
+                      <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                      <span className="text-neutral-800 text-sm">{area}</span>
                     </div>
                   ))}
                 </div>
-                <p className="text-blue-400 text-sm mt-4">
+                <p className="text-blue-600 text-sm mt-4">
                   Don't see your area? Contact us - we may still be able to help remotely!
                 </p>
               </div>
 
               {/* Response Times */}
-              <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6">
-                <h3 className="text-xl font-bold text-white mb-4">Response Times</h3>
+              <div className="bg-black/5 backdrop-blur-sm border border-black/10 rounded-2xl p-6">
+                <h3 className="text-xl font-bold text-neutral-950 mb-4">Response Times</h3>
                 <div className="space-y-3">
                   <div className="flex items-center space-x-3">
                     <div className="w-3 h-3 bg-red-400 rounded-full"></div>
                     <div>
-                      <span className="text-white font-semibold">Emergency Issues:</span>
-                      <span className="text-gray-400 ml-2">Within 1 hour</span>
+                      <span className="text-neutral-950 font-semibold">Emergency Issues:</span>
+                      <span className="text-neutral-800 ml-2">Within 1 hour</span>
                     </div>
                   </div>
                   <div className="flex items-center space-x-3">
                     <div className="w-3 h-3 bg-orange-400 rounded-full"></div>
                     <div>
-                      <span className="text-white font-semibold">Urgent Issues:</span>
-                      <span className="text-gray-400 ml-2">Within 4 hours</span>
+                      <span className="text-neutral-950 font-semibold">Urgent Issues:</span>
+                      <span className="text-neutral-800 ml-2">Within 4 hours</span>
                     </div>
                   </div>
                   <div className="flex items-center space-x-3">
                     <div className="w-3 h-3 bg-blue-400 rounded-full"></div>
                     <div>
-                      <span className="text-white font-semibold">Standard Support:</span>
-                      <span className="text-gray-400 ml-2">Within 24 hours</span>
+                      <span className="text-neutral-950 font-semibold">Standard Support:</span>
+                      <span className="text-neutral-800 ml-2">Within 24 hours</span>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Business Address */}
-              <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8">
-                <h2 className="text-2xl font-bold text-white mb-6">Our Location</h2>
+              <div className="bg-black/5 backdrop-blur-sm border border-black/10 rounded-2xl p-8">
+                <h2 className="text-2xl font-bold text-neutral-950 mb-6">Our Location</h2>
                 <div className="space-y-4">
                   <div className="flex items-start space-x-4">
-                    <div className="w-6 h-6 text-blue-400 mt-1">
+                    <div className="w-6 h-6 text-blue-600 mt-1">
                       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                       </svg>
                     </div>
                     <div>
-                      <h3 className="text-white font-semibold">Business Address</h3>
-                      <p className="text-gray-300">
+                      <h3 className="text-neutral-950 font-semibold">Business Address</h3>
+                      <p className="text-neutral-800">
                         123 Tech Service Drive<br />
                         Toronto, ON M5V 3A8<br />
                         Canada
@@ -408,15 +445,15 @@ const ContactPage = () => {
                   </div>
                   
                   <div className="flex items-start space-x-4">
-                    <div className="w-6 h-6 text-blue-400 mt-1">
+                    <div className="w-6 h-6 text-blue-600 mt-1">
                       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                       </svg>
                     </div>
                     <div>
-                      <h3 className="text-white font-semibold">Local Phone Number</h3>
-                      <p className="text-gray-300">
-                        <a href="tel:+14165551234" className="hover:text-blue-400 transition-colors">
+                      <h3 className="text-neutral-950 font-semibold">Local Phone Number</h3>
+                      <p className="text-neutral-800">
+                        <a href="tel:+14165551234" className="hover:text-blue-600 transition-colors">
                           (416) 555-1234
                         </a>
                       </p>
@@ -442,30 +479,13 @@ const ContactPage = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {[
-              {
-                question: "Do you provide on-site repair services?",
-                answer: "Yes! We provide on-site repair services throughout Toronto & GTA. We bring our tools and expertise directly to your location for convenient equipment repair."
-              },
-              {
-                question: "What are your repair service rates?",
-                answer: "Our rates vary by service type. Basic equipment repair starts at $89, with emergency rates for urgent issues. Contact us for a detailed repair quote."
-              },
-              {
-                question: "Do you repair both business and home equipment?",
-                answer: "Absolutely! Our technicians repair equipment for both residential and commercial clients. We service all major brands and equipment types."
-              },
-              {
-                question: "How quickly can you respond to equipment emergencies?",
-                answer: "For equipment emergencies (system failures, critical breakdowns), we aim to respond within 1 hour, 24/7. Standard repairs are typically scheduled within 4-24 hours."
-              }
-            ].map((faq, index) => (
+            {faqData.map((faq, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6"
+                className="bg-black/10 backdrop-blur-md border border-black/20 rounded-2xl p-6"
               >
                 <h3 className="text-lg font-bold text-white mb-3">{faq.question}</h3>
                 <p className="text-blue-100 text-sm leading-relaxed">{faq.answer}</p>
@@ -474,7 +494,8 @@ const ContactPage = () => {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 };
 
